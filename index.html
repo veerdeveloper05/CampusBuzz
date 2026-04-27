@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CampusBuzz - Discover Opportunities</title>
+    <meta name="description"
+        content="CampusBuzz is a premium college event management platform. Discover opportunities, build your future.">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="light-mode">
+    <!-- Loader -->
+    <div id="loader" class="loader-overlay hidden">
+        <div class="spinner"></div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toast-container"></div>
+
+    <!-- Navbar -->
+    <nav id="navbar">
+        <div class="nav-container">
+            <a href="#" class="brand" onclick="navigateTo('home')">
+                <i class="fa-solid fa-bolt text-primary"></i> CampusBuzz
+            </a>
+            <div class="nav-links" id="nav-links">
+                <a href="#" class="nav-link active" onclick="navigateTo('home')">Home</a>
+                <a href="#" class="nav-link auth-required hidden" onclick="navigateTo('events')">Events</a>
+                <a href="#" class="nav-link" onclick="navigateTo('contact')">Contact</a>
+                <a href="#" class="nav-link guest-only" onclick="navigateTo('login')">Student Login</a>
+                <a href="#" class="nav-link admin-only hidden" onclick="navigateTo('admin-dashboard')">Dashboard</a>
+                <div class="user-profile auth-required hidden" id="user-profile">
+                    <div class="user-avatar"><i class="fa-solid fa-user"></i></div>
+                    <span id="nav-user-name" class="user-name">User</span>
+                    <button class="nav-logout" onclick="logout()" title="Logout"><i
+                            class="fa-solid fa-right-from-bracket"></i></button>
+                </div>
+                <button id="theme-toggle" class="theme-btn">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+            </div>
+            <button class="mobile-toggle" id="mobile-toggle">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <main id="main-content">
+        <!-- Home Section -->
+        <section id="home-section" class="page-section active">
+            <div class="hero">
+                <div class="hero-content">
+                    <h1 class="animate-up" style="color: black;">Discover Events.<br><span style="color: black;">Create
+                            Your Journey.</span></h1>
+                    <p class="animate-up delay-1">The ultimate college event management platform. Join workshops,
+                        technical fests, sports events, and cultural nights all in one place.</p>
+                    <div class="hero-buttons animate-up delay-2">
+                        <button class="cta-btn primary-btn" onclick="navigateTo('events')">Explore Events <i
+                                class="fa-solid fa-arrow-right"></i></button>
+                        <button class="cta-btn outline-btn guest-only" onclick="navigateTo('signup')">Join Now</button>
+                    </div>
+                </div>
+                <div class="hero-graphics animate-up delay-3">
+                    <div class="glass-card floating">
+                        <i class="fa-solid fa-calendar-check fa-3x text-primary mb-2"></i>
+                        <h3>50+ Events</h3>
+                        <p>Happening this month</p>
+                    </div>
+                    <div class="glass-card floating delay-1 mt-4">
+                        <i class="fa-solid fa-users fa-3x text-secondary mb-2"></i>
+                        <h3>10k+ Students</h3>
+                        <p>Already registered</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Login Section -->
+        <section id="login-section" class="page-section">
+            <div class="auth-container">
+                <div class="glass-panel auth-panel">
+                    <div class="auth-header">
+                        <h2>Student Login</h2>
+                        <p>Welcome back to CampusBuzz!</p>
+                    </div>
+                    <form id="login-form">
+                        <div class="input-group">
+                            <i class="fa-solid fa-envelope"></i>
+                            <input type="email" id="login-email" placeholder="Email Address" required>
+                        </div>
+                        <div class="input-group">
+                            <i class="fa-solid fa-lock"></i>
+                            <input type="password" id="login-password" placeholder="Password" required>
+                            <i class="fa-solid fa-eye toggle-password"
+                                onclick="togglePassword('login-password', this)"></i>
+                        </div>
+                        <div class="auth-options">
+                            <label><input type="checkbox" id="login-remember"> Remember me</label>
+                            <a href="#" class="forgot-link">Forgot password?</a>
+                        </div>
+                        <button type="submit" class="submit-btn primary-btn full-width" id="login-submit-btn">Login to
+                            your account</button>
+                        <p class="auth-switch">Don't have an account? <a href="#" onclick="navigateTo('signup')">Sign
+                                Up</a></p>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- Signup Section -->
+        <section id="signup-section" class="page-section">
+            <div class="auth-container">
+                <div class="glass-panel auth-panel">
+                    <div class="auth-header">
+                        <h2>Create Account</h2>
+                        <p>Join the CampusBuzz community.</p>
+                    </div>
+                    <form id="signup-form">
+                        <div class="input-group">
+                            <i class="fa-solid fa-user"></i>
+                            <input type="text" id="signup-name" placeholder="Full Name" required>
+                        </div>
+                        <div class="input-group">
+                            <i class="fa-solid fa-envelope"></i>
+                            <input type="email" id="signup-email" placeholder="Email Address" required>
+                        </div>
+                        <div class="input-group">
+                            <i class="fa-solid fa-university"></i>
+                            <input type="text" id="signup-college" placeholder="College Name" required>
+                        </div>
+                        <div class="input-group">
+                            <i class="fa-solid fa-lock"></i>
+                            <input type="password" id="signup-password" placeholder="Password (min 8 chars)" required
+                                minlength="8">
+                            <i class="fa-solid fa-eye toggle-password"
+                                onclick="togglePassword('signup-password', this)"></i>
+                        </div>
+                        <button type="submit" class="submit-btn primary-btn full-width" id="signup-submit-btn">Create
+                            Account</button>
+                        <p class="auth-switch">Already have an account? <a href="#"
+                                onclick="navigateTo('login')">Login</a></p>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- Admin Login Section -->
+        <section id="admin-login-section" class="page-section">
+            <div class="auth-container">
+                <div class="glass-panel auth-panel admin-theme">
+                    <div class="auth-header">
+                        <i class="fa-solid fa-shield-halved fa-3x text-primary mb-2"></i>
+                        <h2>Admin Access</h2>
+                        <p>Manage events and registrations.</p>
+                    </div>
+                    <form id="admin-login-form">
+                        <div class="input-group">
+                            <i class="fa-solid fa-envelope"></i>
+                            <input type="email" id="admin-username" placeholder="Admin Email (admin@campusbuzz.edu)"
+                                required>
+                        </div>
+                        <div class="input-group">
+                            <i class="fa-solid fa-lock"></i>
+                            <input type="password" id="admin-password" placeholder="Password (admin123)" required>
+                            <i class="fa-solid fa-eye toggle-password"
+                                onclick="togglePassword('admin-password', this)"></i>
+                        </div>
+                        <div class="auth-options">
+                            <label><input type="checkbox" id="admin-remember"> Remember me</label>
+                        </div>
+                        <button type="submit" class="submit-btn admin-btn full-width" id="admin-submit-btn">Access
+                            Dashboard</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- Events Section -->
+        <section id="events-section" class="page-section container">
+            <div class="section-header text-center mb-4">
+                <h2 class="title-lg">Upcoming Events</h2>
+                <p class="subtitle">Discover and register for the best college events.</p>
+            </div>
+
+            <div class="events-controls">
+                <div class="search-bar glass-input-wrap">
+                    <i class="fa-solid fa-search"></i>
+                    <input type="text" id="event-search" placeholder="Search events by name or location...">
+                </div>
+                <div class="filter-group" id="filter-group">
+                    <button class="filter-btn active" data-filter="All">All</button>
+                    <button class="filter-btn" data-filter="Technical">Technical</button>
+                    <button class="filter-btn" data-filter="Cultural">Cultural</button>
+                    <button class="filter-btn" data-filter="Sports">Sports</button>
+                    <button class="filter-btn" data-filter="Workshop">Workshop</button>
+                </div>
+            </div>
+
+            <div class="events-grid" id="events-grid">
+                <!-- Events will be populated here via JS -->
+            </div>
+            <div id="no-events-msg" class="hidden text-center mt-4">
+                <div class="glass-panel inline-block p-4">
+                    <i class="fa-solid fa-calendar-xmark fa-3x text-muted mb-2"></i>
+                    <h3>No events found</h3>
+                    <p>Try adjusting your search or filters.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Admin Dashboard Section -->
+        <section id="admin-dashboard-section" class="page-section container">
+            <div class="dashboard-header flex-between mb-4">
+                <h2 class="title-lg">Admin Dashboard</h2>
+                <div style="display: flex; gap: 10px;">
+                    <button class="submit-btn outline-btn" onclick="navigateTo('events')"><i
+                            class="fa-solid fa-compass"></i> Explore Events</button>
+                    <button class="submit-btn admin-btn" onclick="openAddEventModal()"><i class="fa-solid fa-plus"></i>
+                        Add Event</button>
+                </div>
+            </div>
+
+            <div class="stats-grid mb-4">
+                <div class="stat-card glass-card">
+                    <div class="stat-icon bg-primary-light text-primary"><i class="fa-solid fa-calendar-days"></i></div>
+                    <div class="stat-info">
+                        <p class="stat-label">Total Events</p>
+                        <h3 id="stat-total-events" class="stat-value">0</h3>
+                    </div>
+                </div>
+                <div class="stat-card glass-card">
+                    <div class="stat-icon bg-secondary-light text-secondary"><i class="fa-solid fa-ticket"></i></div>
+                    <div class="stat-info">
+                        <p class="stat-label">Total Registrations</p>
+                        <h3 id="stat-total-regs" class="stat-value">0</h3>
+                    </div>
+                </div>
+            </div>
+
+            <div class="admin-table-container glass-panel">
+                <h3 class="mb-3">Manage Events</h3>
+                <div class="table-responsive">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Event Name</th>
+                                <th>Date</th>
+                                <th>Category</th>
+                                <th>Location</th>
+                                <th>Price</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admin-events-tbody">
+                            <!-- Admin events rows -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact-section" class="page-section container">
+            <div class="section-header text-center mb-4">
+                <h2 class="title-lg">Get in Touch</h2>
+                <p class="subtitle">Have questions? We're here to help.</p>
+            </div>
+
+            <div class="contact-grid">
+                <div class="contact-info glass-panel">
+                    <h3 class="mb-3">Contact Information</h3>
+                    <div class="info-list">
+                        <div class="info-item">
+                            <div class="info-icon"><i class="fa-solid fa-location-dot"></i></div>
+                            <div>
+                                <h4>Address</h4>
+                                <p>123 University Avenue, Tech District<br>Innovation City, 400001</p>
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-icon"><i class="fa-solid fa-phone"></i></div>
+                            <div>
+                                <h4>Phone</h4>
+                                <p>+1 (555) 123-4567</p>
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-icon"><i class="fa-solid fa-envelope"></i></div>
+                            <div>
+                                <h4>Email</h4>
+                                <p>support@campusbuzz.edu</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="contact-form-wrapper glass-panel">
+                    <h3 class="mb-3">Send a Message</h3>
+                    <form id="contact-form">
+                        <div class="input-group">
+                            <i class="fa-solid fa-user"></i>
+                            <input type="text" placeholder="Your Name" required>
+                        </div>
+                        <div class="input-group">
+                            <i class="fa-solid fa-envelope"></i>
+                            <input type="email" placeholder="Your Email" required>
+                        </div>
+                        <div class="input-group align-start">
+                            <i class="fa-solid fa-message mt-1"></i>
+                            <textarea placeholder="Your Message" rows="4" required></textarea>
+                        </div>
+                        <button type="submit" class="submit-btn primary-btn">Send Message <i
+                                class="fa-solid fa-paper-plane"></i></button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="map-container glass-panel mt-4">
+                <iframe
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3151.83543450937!2d144.95373531531664!3d-37.816279742021665!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x6ad65d4c2b349649%3A0xb6899234e561db11!2sEnvato!5e0!3m2!1sen!2sin!4v1614234567890!5m2!1sen!2sin"
+                    width="100%" height="300" style="border:0; border-radius: 12px;" allowfullscreen=""
+                    loading="lazy"></iframe>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Modals -->
+
+    <!-- Event Details Modal -->
+    <div id="event-modal" class="modal hidden">
+        <div class="modal-content glass-panel">
+            <span class="close-btn" onclick="closeModal('event-modal')">&times;</span>
+            <div class="modal-header">
+                <span class="category-badge" id="modal-category">Technical</span>
+                <h2 id="modal-title" class="mt-2">Event Name</h2>
+            </div>
+            <div class="modal-body mt-3">
+                <div class="event-meta-grid mb-3">
+                    <div class="meta-item">
+                        <i class="fa-solid fa-calendar text-primary"></i>
+                        <div>
+                            <small>Date</small>
+                            <p id="modal-date">Oct 15, 2024</p>
+                        </div>
+                    </div>
+                    <div class="meta-item">
+                        <i class="fa-solid fa-location-dot text-primary"></i>
+                        <div>
+                            <small>Location</small>
+                            <p id="modal-location">Main Auditorium</p>
+                        </div>
+                    </div>
+                    <div class="meta-item">
+                        <i class="fa-solid fa-tag text-primary"></i>
+                        <div>
+                            <small>Price</small>
+                            <p id="modal-price" class="font-bold">₹200</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="event-desc">
+                    <h3>About the Event</h3>
+                    <p id="modal-desc" class="mt-2 text-muted">Detailed description goes here...</p>
+                </div>
+            </div>
+            <div class="modal-footer mt-4">
+                <button class="submit-btn primary-btn full-width" id="modal-register-btn">Register Now</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Registration / Payment Modal -->
+    <div id="registration-modal" class="modal hidden">
+        <div class="modal-content glass-panel">
+            <span class="close-btn" onclick="closeModal('registration-modal')">&times;</span>
+            <h2 class="mb-3">Register for <span id="reg-event-name" class="text-primary">Event</span></h2>
+            <form id="registration-form">
+                <input type="hidden" id="reg-event-id">
+                <div class="input-group">
+                    <i class="fa-solid fa-user"></i>
+                    <input type="text" id="reg-name" placeholder="Full Name" required readonly>
+                </div>
+                <div class="input-group">
+                    <i class="fa-solid fa-envelope"></i>
+                    <input type="email" id="reg-email" placeholder="Email" required readonly>
+                </div>
+                <div class="input-group">
+                    <i class="fa-solid fa-phone"></i>
+                    <input type="tel" id="reg-phone" placeholder="Phone Number (10 digits)" required
+                        pattern="[0-9]{10}">
+                </div>
+                <div class="input-group">
+                    <i class="fa-solid fa-university"></i>
+                    <input type="text" id="reg-college" placeholder="College Name" required readonly>
+                </div>
+
+                <div class="payment-section mt-3 p-3 bg-opacity rounded">
+                    <h3 class="mb-2">Payment Method</h3>
+                    <p class="mb-3">Amount to pay: <strong id="reg-amount"
+                            class="text-gradient font-bold text-lg">Free</strong></p>
+                    <div id="payment-options-container" class="payment-options">
+                        <label class="pay-option">
+                            <input type="radio" name="payment" value="upi" checked>
+                            <div class="pay-content">
+                                <i class="fa-brands fa-google-pay fa-2x"></i>
+                                <span>UPI</span>
+                            </div>
+                        </label>
+                        <label class="pay-option">
+                            <input type="radio" name="payment" value="card">
+                            <div class="pay-content">
+                                <i class="fa-solid fa-credit-card fa-2x"></i>
+                                <span>Card</span>
+                            </div>
+                        </label>
+                        <label class="pay-option">
+                            <input type="radio" name="payment" value="netbanking">
+                            <div class="pay-content">
+                                <i class="fa-solid fa-building-columns fa-2x"></i>
+                                <span>Net Banking</span>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+                <button type="submit" class="submit-btn primary-btn full-width mt-3" id="confirm-pay-btn">Confirm
+                    Registration</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Admin Manage Event Modal -->
+    <div id="admin-event-modal" class="modal hidden">
+        <div class="modal-content glass-panel">
+            <span class="close-btn" onclick="closeModal('admin-event-modal')">&times;</span>
+            <h2 id="admin-modal-title" class="mb-3">Add New Event</h2>
+            <form id="admin-event-form">
+                <input type="hidden" id="edit-event-id">
+                <div class="input-group">
+                    <i class="fa-solid fa-heading"></i>
+                    <input type="text" id="manage-name" placeholder="Event Name" required>
+                </div>
+                <div class="form-row">
+                    <div class="input-group half">
+                        <i class="fa-solid fa-calendar"></i>
+                        <input type="date" id="manage-date" required>
+                    </div>
+                    <div class="input-group half">
+                        <i class="fa-solid fa-layer-group"></i>
+                        <select id="manage-category" required>
+                            <option value="" disabled selected>Category</option>
+                            <option value="Technical">Technical</option>
+                            <option value="Cultural">Cultural</option>
+                            <option value="Sports">Sports</option>
+                            <option value="Workshop">Workshop</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="input-group half">
+                        <i class="fa-solid fa-location-dot"></i>
+                        <input type="text" id="manage-location" placeholder="Location/Venue" required>
+                    </div>
+                    <div class="input-group half">
+                        <i class="fa-solid fa-tag"></i>
+                        <input type="text" id="manage-price" placeholder="Price (e.g. Free, ₹100)" required>
+                    </div>
+                </div>
+                <div class="input-group align-start">
+                    <i class="fa-solid fa-align-left mt-1"></i>
+                    <textarea id="manage-desc" placeholder="Event Description" rows="4" required></textarea>
+                </div>
+                <div class="input-group">
+                    <i class="fa-solid fa-image"></i>
+                    <input type="text" id="manage-image" placeholder="Image URL (optional)">
+                </div>
+                <button type="submit" class="submit-btn admin-btn full-width mt-3">Save Event</button>
+            </form>
+        </div>
+    </div>
+
+    <footer class="mt-5">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <h2><i class="fa-solid fa-bolt text-primary"></i> CampusBuzz</h2>
+                    <p class="text-muted mt-2">The premier platform for discovering and managing college events
+                        seamlessly.</p>
+                </div>
+                <div class="footer-links">
+                    <h3>Quick Links</h3>
+                    <a href="#" onclick="navigateTo('home')">Home</a>
+                    <a href="#" class="auth-required" onclick="navigateTo('events')">Events</a>
+                    <a href="#" onclick="navigateTo('contact')">Contact</a>
+                    <a href="#" class="guest-only" onclick="navigateTo('admin-login')"
+                        style="opacity: 0.7; font-size: 0.9em; margin-top: 10px;">Admin Access</a>
+                </div>
+                <div class="footer-social">
+                    <h3>Connect With Us</h3>
+                    <div class="social-icons mt-2">
+                        <a href="#" class="social-icon"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" class="social-icon"><i class="fa-brands fa-twitter"></i></a>
+                        <a href="#" class="social-icon"><i class="fa-brands fa-linkedin"></i></a>
+                        <a href="#" class="social-icon"><i class="fa-brands fa-github"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; <span id="current-year"></span> CampusBuzz. All rights reserved.
+                    Mini Project.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
